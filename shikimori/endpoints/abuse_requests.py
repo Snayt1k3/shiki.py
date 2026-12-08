@@ -47,7 +47,7 @@ class AbuseRequestEndpoint(BaseEndpoint):
 
         response = await self._request.make_request(
             "POST",
-            url=f"{self._base_url}/api/v2/topics/{topic_id}/ignore",
+            url=f"{self._base_url}/api/v2/abuse_requests/convert_review",
             headers=self.headers,
             json=filter_none_parameters(
                 {"topic_id": topic_id, "comment_id": comment_id}

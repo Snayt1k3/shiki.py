@@ -45,6 +45,9 @@ class Request(BaseRequest):
             async with aiohttp.ClientSession(headers=headers) as session:
                 async with session.request(method, **kwargs) as response:
                     response.raise_for_status()
+                    # successful DELETE/POST requests may have no body (e.g. 204)
+                    if not (await response.read()).strip():
+                        return None
                     return await response.json()
 
         except aiohttp.ClientResponseError as exc:

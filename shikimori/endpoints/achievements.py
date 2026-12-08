@@ -16,6 +16,7 @@ class AchievementsEndpoint(BaseEndpoint):
         """
         response = await self._request.make_request(
             "GET",
+            url=f"{self._base_url}/api/achievements",
             params={"user_id": user_id},
             headers=self.headers,
         )

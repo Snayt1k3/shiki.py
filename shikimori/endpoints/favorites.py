@@ -67,7 +67,7 @@ class FavoritesEndpoint(BaseEndpoint):
         """
         response = await self._request.make_request(
             "POST",
-            url=f"{self._base_url}/api/favorites/{id}",
+            url=f"{self._base_url}/api/favorites/{id}/reorder",
             headers=self.headers,
             json=filter_none_parameters({"new_index": new_index}),
         )

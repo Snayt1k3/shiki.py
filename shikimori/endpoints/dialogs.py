@@ -61,7 +61,7 @@ class DialogsEndpoint(BaseEndpoint):
         :param id: like user_{id}.
         """
         response = await self._request.make_request(
-            "GET",
+            "DELETE",
             url=f"{self._base_url}/api/dialogs/{id}",
             headers=self.headers,
         )
