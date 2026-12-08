@@ -26,7 +26,7 @@ setup(
     version=pyproject["tool"]["poetry"]["version"],
     packages=find_packages(exclude=["*.tests", "*.tests.*", "tests.*", "tests"]),
     extras_require=extra_requirements,
-    install_requires=["aiohttp>=3.9.1", "tomli>=2.0.1", "setuptools>=69.0.3"],
+    install_requires=["aiohttp>=3.14.4", "tomli>=2.0.1", "setuptools>=69.0.3"],
     author="Snayt1k3",
     author_email="snayt1k3@gmail.com",
     description=pyproject["tool"]["poetry"]["description"],

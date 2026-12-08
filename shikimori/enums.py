@@ -17,6 +17,8 @@ class OrderEnum(Enum):
     RANKED_SHIKI = "ranked_shiki"
     CREATED_AT = "created_at"
     CREATED_AT_DESC = "created_at_desc"
+    UPDATED_AT = "updated_at"
+    UPDATED_AT_DESC = "updated_at_desc"
 
     def __str__(self):
         return self.value
@@ -50,12 +52,12 @@ class UserRateStatusEnum(Enum):
         return self.value
 
 
-class UserRateOrderFieldEnum(Enum):
+class UserRateOrderFieldEnum(str, Enum):
     ID = "id"
     UPDATED_AT = "updated_at"
 
 
-class SortOrderEnum(Enum):
+class SortOrderEnum(str, Enum):
     ASC = "asc"
     DESC = "desc"
 

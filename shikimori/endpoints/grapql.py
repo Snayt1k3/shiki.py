@@ -13,6 +13,13 @@ from .base import BaseEndpoint
 logger = logging.getLogger(__name__)
 
 
+def _split_ids(ids: str | list | None) -> list | None:
+    """Convert comma separated ids to a list, as required by `[ID!]` arguments"""
+    if isinstance(ids, str):
+        return [i.strip() for i in ids.split(",") if i.strip()]
+    return ids
+
+
 class GraphQlEndpoint(BaseEndpoint):
     async def animes(
         self,
@@ -34,10 +41,11 @@ class GraphQlEndpoint(BaseEndpoint):
         ids: str = None,
         excludeIds: str = None,
         search: str = None,
+        origin: str = None,
     ) -> dict | RequestError:
         """
 
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param kind: List of values separated by comma. Add ! before value to apply negative filter. values: tv, movie, ova, ona, special, tv_special, music, pv, cm, tv_13, tv_24, tv_48
         :param status: List of values separated by comma. Add ! before value to apply negative filter.
         :param season: List of values separated by comma. Add ! before value to apply negative filter. Examples: summer_2017, 2016, 2014_2016, 199x
@@ -52,13 +60,14 @@ class GraphQlEndpoint(BaseEndpoint):
         :param ids: List of comma separated ids
         :param excludeIds: List of comma separated ids
         :param search: must be a string
+        :param origin: List of values separated by comma. Add ! before value to apply negative filter. Examples: original, manga, web_manga, light_novel, visual_novel, game
         :param order: OrderEnum
         :param page: must be a number
         :param limit: Maximum 50
         """
 
         query = (
-            """query($page: PositiveInt, $limit: PositiveInt, $order: OrderEnum, $kind: AnimeKindString, $status: AnimeStatusString, $season: SeasonString, $score: Int, $duration: DurationString, $rating: RatingString, $genre: String, $studio: String, $franchise: String, $censored: Boolean, $mylist: MylistString, $ids: String, $excludeIds: String, $search: String){
+            """query($page: PositiveInt, $limit: PositiveInt, $order: OrderEnum, $kind: AnimeKindString, $status: AnimeStatusString, $season: SeasonString, $score: Int, $duration: DurationString, $rating: RatingString, $genre: String, $studio: String, $franchise: String, $censored: Boolean, $mylist: MylistString, $ids: String, $excludeIds: String, $search: String, $origin: OriginString){
         animes(
             page: $page,
             limit: $limit,
@@ -76,7 +85,8 @@ class GraphQlEndpoint(BaseEndpoint):
             mylist: $mylist,
             ids: $ids,
             excludeIds: $excludeIds,
-            search: $search
+            search: $search,
+            origin: $origin
         )"""
             + fields
             + "}"
@@ -105,6 +115,7 @@ class GraphQlEndpoint(BaseEndpoint):
                     "ids": ids,
                     "excludeIds": excludeIds,
                     "search": search,
+                    "origin": origin,
                 },
             },
             headers=self.headers,
@@ -129,7 +140,7 @@ class GraphQlEndpoint(BaseEndpoint):
     ) -> dict | RequestError:
         """
 
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param page: int
         :param limit: Maximum 50
         :param ids: list of separated ids
@@ -138,7 +149,7 @@ class GraphQlEndpoint(BaseEndpoint):
 
         query = (
             """
-        query($page: PositiveInt, $limit: PositiveInt, $ids: [ID!], $search: String) {
+        query($page: PositiveInt, $limit: PositiveInt, $ids: String, $search: String) {
           characters(
             page: $page,
             limit: $limit,
@@ -177,7 +188,7 @@ class GraphQlEndpoint(BaseEndpoint):
         self, fields: str, page: int = 1, limit: int = 1, ids: str = None
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param page: int
         :param limit: Maximum 10
         :param ids: list of separated ids
@@ -204,7 +215,7 @@ class GraphQlEndpoint(BaseEndpoint):
                 "variables": {
                     "page": page,
                     "limit": limit,
-                    "ids": ids,
+                    "ids": _split_ids(ids),
                 },
             },
             headers=self.headers,
@@ -224,13 +235,15 @@ class GraphQlEndpoint(BaseEndpoint):
         fields: str,
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         """
         query = (
             """
-        query {}
+        query {
+          currentUser
         """
             + fields
+            + "}"
         )
         response = await self._request.make_request(
             "POST",
@@ -254,7 +267,7 @@ class GraphQlEndpoint(BaseEndpoint):
         self, fields: str, entry: GenreEntryTypeEnum
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param entry: GenreEntryTypeEnum
         """
 
@@ -308,7 +321,7 @@ class GraphQlEndpoint(BaseEndpoint):
         search: str = None,
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param publisher: List of comma separated publisher ids
         :param kind: List of values separated by comma. Add ! before value to apply negative filter. values: tv, movie, ova, ona, special, tv_special, music, pv, cm, tv_13, tv_24, tv_48
         :param status: List of values separated by comma. Add ! before value to apply negative filter.
@@ -398,7 +411,7 @@ class GraphQlEndpoint(BaseEndpoint):
         isMangaka: bool = None,
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param page: int
         :param limit: Maximum 10
         :param ids: List of values separated by comma.
@@ -436,7 +449,7 @@ class GraphQlEndpoint(BaseEndpoint):
                     "isSeyu": isSeyu,
                     "isProducer": isProducer,
                     "isMangaka": isMangaka,
-                    "ids": ids,
+                    "ids": _split_ids(ids),
                 },
             },
             headers=self.headers,
@@ -462,7 +475,7 @@ class GraphQlEndpoint(BaseEndpoint):
         order: UserRateOrderInputType = None,
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param userId: ID of current user is used by default
         :param page: int
         :param limit: maximum - 50
@@ -473,7 +486,7 @@ class GraphQlEndpoint(BaseEndpoint):
 
         query = (
             """
-        query ($page: PositiveInt, $limit: PositiveInt, $userId: ID, $targetType: UserRateTargetTypeEnum!, $status: UserRateStatusEnum, $order: UserRateOrderInputType) {
+        query ($page: PositiveInt, $limit: PositiveInt, $userId: ID, $targetType: UserRateTargetTypeEnum, $status: UserRateStatusEnum, $order: UserRateOrderInputType) {
           userRates(
             page: $page,
             limit: $limit,
@@ -524,7 +537,7 @@ class GraphQlEndpoint(BaseEndpoint):
         search: str = None,
     ) -> dict | RequestError:
         """
-        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.one/api/doc/graphql )
+        :param fields: e.g. '{ anime { id name } }'  (check more in doc https://shikimori.io/api/doc/graphql )
         :param page: int
         :param limit: maximum - 50
         :param ids: List of values separated by comma.
@@ -553,7 +566,7 @@ class GraphQlEndpoint(BaseEndpoint):
                     "page": page,
                     "limit": limit,
                     "search": search,
-                    "ids": ids,
+                    "ids": _split_ids(ids),
                 },
             },
             headers=self.headers,

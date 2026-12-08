@@ -80,73 +80,73 @@ class Shikimori:
         }
 
         self.abuseRequest = endpoints.AbuseRequestEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/v2/abuse_requests/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/v2/abuse_requests/'"""
         self.achievement = endpoints.AchievementsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/achievements'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/achievements'"""
         self.anime = endpoints.AnimeEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/animes'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/animes'"""
         self.appear = endpoints.AppearsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/appears'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/appears'"""
         self.ban = endpoints.BanEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/bans'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/bans'"""
         self.calendar = endpoints.CalendarEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/calendar'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/calendar'"""
         self.character = endpoints.CharacterEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/characters/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/characters/'"""
         self.club = endpoints.ClubEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/clubs'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/clubs'"""
         self.comment = endpoints.CommentEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/comments'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/comments'"""
         self.constant = endpoints.ConstantsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/constants/anime'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/constants/anime'"""
         self.dialog = endpoints.DialogsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/dialogs'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/dialogs'"""
         self.episodeNotification = endpoints.EpisodeNotificationEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/v2/episode_notifications'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/v2/episode_notifications'"""
         self.favorite = endpoints.FavoritesEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/favorites/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/favorites/'"""
         self.forum = endpoints.ForumEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/forums'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/forums'"""
         self.friend = endpoints.FriendEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/friends/:id'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/friends/:id'"""
         self.genre = endpoints.GenreEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/genres'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/genres'"""
         self.manga = endpoints.MangaEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/mangas'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/mangas'"""
         self.message = endpoints.MessageEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/messages/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/messages/'"""
         self.people = endpoints.PeopleEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/people/:id'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/people/:id'"""
         self.publisher = endpoints.PublisherEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/publishers'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/publishers'"""
         self.ranobe = endpoints.RanobeEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/ranobe'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/ranobe'"""
         self.review = endpoints.ReviewEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/reviews'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/reviews'"""
         self.stats = endpoints.StatsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/stats/active_users'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/stats/active_users'"""
         self.studio = endpoints.StudiosEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/studios'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/studios'"""
         self.style = endpoints.StylesEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/styles/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/styles/'"""
         self.topicIgnore = endpoints.TopicIgnoreEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/v2/topics/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/v2/topics/'"""
         self.topic = endpoints.TopicsEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/topics'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/topics'"""
         self.userIgnore = endpoints.UserIgnoreEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/v2/users/:user_id/ignore'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/v2/users/:user_id/ignore'"""
         self.userImage = endpoints.UserImageEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/user_images'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/user_images'"""
         self.userRate = endpoints.UserRatesEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/v2/user_rates/'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/v2/user_rates/'"""
         self.user = endpoints.UserEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/users'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/users'"""
         self.video = endpoints.VideosEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/animes/:anime_id/videos'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/animes/:anime_id/videos'"""
         self.auth = Auth(self._limiter, self._user_agent, self._options, self._base_url)
         """Endpoint for OAUTH"""
         self.graphql = endpoints.GraphQlEndpoint(**self._deps)
-        """Endpoint for making requests to the URL 'https://shikimori.one/api/grapql with your fields'"""
+        """Endpoint for making requests to the URL 'https://shikimori.io/api/grapql with your fields'"""
 
     def set_token(self, token: str) -> None:
         """

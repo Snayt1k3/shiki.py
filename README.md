@@ -1,7 +1,7 @@
 # Shikimori API Wrapper
 
 
-A Python library that provides a simple and easy-to-use wrapper for accessing the [Shikimori API](https://shikimori.one/api/doc). The library supports all endpoints and types of the Shikimori API and provides OAuth2 authorization functionality using an access token.
+A Python library that provides a simple and easy-to-use wrapper for accessing the [Shikimori API](https://shikimori.io/api/doc). The library supports all endpoints and types of the Shikimori API and provides OAuth2 authorization functionality using an access token.
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Snayt1k3/shiki.py/build.yml)](https://github.com/Snayt1k3/shiki.py/actions/)
 [![License](https://img.shields.io/github/license/snayt1k3/shiki.py)](https://github.com/Snayt1k3/shiki.py/LICENSE)
@@ -18,7 +18,7 @@ A Python library that provides a simple and easy-to-use wrapper for accessing th
 ## Documentation
 See the shiki.py [API documentation](https://shikipy.readthedocs.io/en/latest/) .
 
-See the [official documentation](https://shikimori.one/api/doc) for the Shikimori API.
+See the [official documentation](https://shikimori.io/api/doc) for the Shikimori API.
 
 ## Installation
 #### pip
@@ -48,13 +48,13 @@ if __name__ == "__main__":
 ```
 
 ## Authorization
-For more additional information see the [Official Shikimori OAuth2 Guide](https://shikimori.one/oauth).
+For more additional information see the [Official Shikimori OAuth2 Guide](https://shikimori.io/oauth).
 
-1. **Register your [Shikimori Application](https://shikimori.one/oauth/applications):** This will provide you with a `client_id` and `client_secret` that you will need to use OAuth2.
+1. **Register your [Shikimori Application](https://shikimori.io/oauth/applications):** This will provide you with a `client_id` and `client_secret` that you will need to use OAuth2.
 
 2. **Redirect user to the Shikimori authorization endpoint:** This endpoint will prompt the user to grant your application access to their resources. After the user grants access, Shikimori will redirect them back to your application with an *authorization code*.
 ```
-https://shikimori.one/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&response_type=code&scope=
+https://shikimori.io/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&response_type=code&scope=
 ```
 
 3. **Get an access token:** Your application will need to exchange an *authorization code* for an `AccessToken`. Shikimori will respond with an access token that your application can use to access the restricted resources/endpoints.
