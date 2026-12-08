@@ -1,3 +1,3 @@
-SHIKIMORI_URL = "https://shikimori.one"
+SHIKIMORI_URL = "https://shikimori.io"
 MAX_REQUESTS_PER_SECOND = 5
 MAX_REQUESTS_PER_MINUTE = 90
