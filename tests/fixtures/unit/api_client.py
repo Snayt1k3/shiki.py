@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from shikimori.request import Request
@@ -35,6 +37,9 @@ class FakeResponse:
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         return self
+
+    async def read(self):
+        return json.dumps(self.response).encode()
 
     async def json(self):
         return self.response

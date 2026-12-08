@@ -18,7 +18,7 @@ class PeopleEndpoint(BaseEndpoint):
         """
         response = await self._request.make_request(
             "GET",
-            url=f"{self._base_url}/api/peoples/{id}",
+            url=f"{self._base_url}/api/people/{id}",
             headers=self.headers,
         )
 
@@ -32,18 +32,18 @@ class PeopleEndpoint(BaseEndpoint):
         return response
 
     async def search(
-        self, id: int, type: str = None
+        self, search: str, kind: str = None
     ) -> list[CharacterBrief] | RequestError:
         """
         Search people.
 
-        :param id: must be a number.
-        :param type: Must be one of: seyu, mangaka, producer.
+        :param search: must be a string.
+        :param kind: Must be one of: seyu, mangaka, producer.
         """
         response = await self._request.make_request(
             "GET",
-            url=f"{self._base_url}/api/peoples/{id}",
-            params=filter_none_parameters({"type": type}),
+            url=f"{self._base_url}/api/people/search",
+            params=filter_none_parameters({"search": search, "kind": kind}),
             headers=self.headers,
         )
 

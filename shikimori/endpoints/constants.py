@@ -50,7 +50,7 @@ class ConstantsEndpoint(BaseEndpoint):
         response = await self._request.make_request(
             "GET",
             headers=self.headers,
-            url=f"{self._base_url}/api/constants/manga",
+            url=f"{self._base_url}/api/constants/user_rate",
         )
 
         if not isinstance(response, RequestError):
@@ -66,7 +66,7 @@ class ConstantsEndpoint(BaseEndpoint):
         response = await self._request.make_request(
             "GET",
             headers=self.headers,
-            url=f"{self._base_url}/api/constants/manga",
+            url=f"{self._base_url}/api/constants/club",
         )
 
         if not isinstance(response, RequestError):
